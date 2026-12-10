@@ -22,3 +22,7 @@ mpl-utils = { version = "0.5.0", default-features = false }
 mpl-core = "0.12.0"
 mpl-bubblegum = "3.0.0"
 mpl-agent-identity = { path = "../../clients/rust-identity" }
+
+[lints.clippy]
+# New in the Rust 1.98 toolchain; allowed so this PR changes no program code.
+manual_is_multiple_of = "allow"

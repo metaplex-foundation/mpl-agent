@@ -105,9 +105,9 @@ The Rust client exposes builder-pattern instruction constructors and account des
 ### Prerequisites
 
 - pnpm 8.9.0
-- Rust 1.89.0
-- Solana CLI 2.3.5 (validator/toolchain, pinned in `.github/.env`)
-- `solana-program` / `solana-sdk` crate version: 3.0.0 (SBF tools v1.53)
+- Rust 1.98.1
+- Solana CLI 4.4.2 (validator/toolchain, pinned in `.github/.env`); programs build as SBPF v3
+- `solana-program` crate version: 3.0.0; tests use `solana-program-test` 4.0
 
 ### Build
 
