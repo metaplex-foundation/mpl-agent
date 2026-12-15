@@ -32,9 +32,14 @@ fi
 
 WORKING_DIR=$(pwd)
 export SBF_OUT_DIR="${WORKING_DIR}/${OUTPUT}"
-SBF_TOOLS_VERSION="${SBF_TOOLS_VERSION:-v1.53}"
+# cargo-build-sbf 4.3+ builds SBPF v3 with its default platform tools;
+# pass --tools-version only when SBF_TOOLS_VERSION is set.
+TOOLS_ARGS=()
+if [ -n "${SBF_TOOLS_VERSION:-}" ]; then
+    TOOLS_ARGS=(--tools-version "${SBF_TOOLS_VERSION}")
+fi
 
 for p in ${PROGRAMS[@]}; do
     cd "${WORKING_DIR}/programs/${p}" || exit 1
-    cargo build-sbf --tools-version ${SBF_TOOLS_VERSION} --sbf-out-dir ${WORKING_DIR}/${OUTPUT} $ARGS
+    cargo build-sbf "${TOOLS_ARGS[@]}" --sbf-out-dir ${WORKING_DIR}/${OUTPUT} $ARGS
 done
